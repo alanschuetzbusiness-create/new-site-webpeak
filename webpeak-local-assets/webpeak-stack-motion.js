@@ -41,7 +41,7 @@
 (function () {
   var titles = Array.prototype.slice.call(document.querySelectorAll(".webpeak-stat-title"));
   var swissMadeTitle = titles.find(function (title) {
-    return ["Swiss Made", "Aus Schweizer Hand"].indexOf(title.textContent.trim()) !== -1;
+    return ["Schweizer Qualität", "Swiss Made", "Aus Schweizer Hand"].indexOf(title.textContent.trim()) !== -1;
   });
 
   if (!swissMadeTitle || swissMadeTitle.querySelector(".webpeak-swiss-emblem")) return;
@@ -115,7 +115,7 @@
 
 (function () {
   var swissTitle = Array.prototype.slice.call(document.querySelectorAll(".webpeak-stat-title")).find(function (title) {
-    return ["Swiss Made", "Aus Schweizer Hand"].indexOf(title.textContent.trim()) !== -1;
+    return ["Schweizer Qualität", "Swiss Made", "Aus Schweizer Hand"].indexOf(title.textContent.trim()) !== -1;
   });
   if (!swissTitle) return;
 
