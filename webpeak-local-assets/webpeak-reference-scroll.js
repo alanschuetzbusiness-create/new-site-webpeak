@@ -56,6 +56,31 @@
         track.appendChild(omnixCard);
       }
     }
+    if (track && !track.querySelector('[data-reference="aareschuetzen"]')) {
+      var aareschuetzenCard = document.createElement("article");
+      aareschuetzenCard.dataset.reference = "aareschuetzen";
+      aareschuetzenCard.dataset.referenceUrl = "https://www.aareschuetzen-kiesen-oppligen.ch/";
+      aareschuetzenCard.className = "reference-scroll_card is-hidden-right";
+      aareschuetzenCard.innerHTML = [
+        '<img src="./webpeak-local-assets/041a00c4af-6935ef1518820fc925c2d302_mountains--with-sky.avif" loading="eager" decoding="async" alt="Berglandschaft mit Himmel" class="reference-scroll_image">',
+        '<img src="./webpeak-local-assets/reference-aareschuetzen.png" loading="eager" decoding="async" alt="Website Referenz der Aareschützen Kiesen-Oppligen" class="reference-scroll_project-image">',
+        '<div class="reference-scroll_overlay"></div>',
+        '<div class="reference-scroll_content">',
+          '<div class="reference-scroll_badge"><img src="./webpeak-local-assets/logo-aareschuetzen.png" loading="eager" decoding="async" alt="Logo der Aareschützen Kiesen-Oppligen" class="reference-scroll_badge-logo"></div>',
+          '<div class="reference-scroll_copy">',
+            '<div class="reference-scroll_title">Aareschützen Kiesen-Oppligen</div>',
+            '<div class="reference-scroll_text">Schützenverein mit Tradition im Berner Aaretal.</div>',
+            '<a class="reference-scroll_link" href="https://www.aareschuetzen-kiesen-oppligen.ch/" target="_blank" rel="noopener noreferrer">aareschuetzen-kiesen-oppligen.ch</a>',
+          '</div>',
+        '</div>'
+      ].join("");
+      var omnixReference = track.querySelector('[data-reference="omnix"]');
+      if (omnixReference) {
+        omnixReference.insertAdjacentElement("beforebegin", aareschuetzenCard);
+      } else {
+        track.appendChild(aareschuetzenCard);
+      }
+    }
     Array.prototype.slice.call(section.querySelectorAll("a.reference-scroll_card")).forEach(function (linkCard) {
       var staticCard = document.createElement("article");
       staticCard.dataset.referenceUrl = linkCard.href;
@@ -96,7 +121,7 @@
     var touchMoved = false;
     var lastSwipeAt = 0;
     var defaultIndex = cards.findIndex(function (card) {
-      return card.dataset.reference === "omnix";
+      return card.dataset.reference === "aareschuetzen";
     });
     var activeIndex = defaultIndex >= 0 ? defaultIndex : Math.max(0, cards.findIndex(function (card) {
       return card.classList.contains("is-active");
